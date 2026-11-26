@@ -10,7 +10,7 @@
   "attribution": false,
   "permissions": {
     "allow": [
-      "Read(*)",
+      "Read",
       "Bash(mkdir:*)",
       "Bash(node:*)",
       "Bash(npm run:*)",
