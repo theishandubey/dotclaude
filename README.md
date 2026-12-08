@@ -192,6 +192,7 @@ Each rule is a default with its reason, and none forbids a built-in agent, skill
 - `"skipDangerousModePermissionPrompt": true`, so switching a session into bypass mode does not ask for confirmation first.
 - `"attribution": false`, so commits and PRs carry no co-author trailer.
 - `"advisorModel": "fable"`, so a session on Opus or Sonnet can consult Fable mid-task. The advisor is experimental and each call is billed at Fable's rate.
+- Code Mode on (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), so Claude can batch tool calls in one JavaScript step. It is experimental, works only in a terminal `claude` session, and turns off Remote Control, Claude in Chrome and computer use; a Code Mode session resumes only while the variable stays `1`.
 - Agent teams enabled, worktrees based on the current `HEAD`, and an allow list for build and git commands that are not already read-only.
 - The owner's taste: the fullscreen TUI and notifications.
 - Nothing that matches a built-in default: the model, its aliases, effort, auto-compaction, theme, update channel and read-only commands are left to Claude Code.
