@@ -191,11 +191,10 @@ Each rule is a default with its reason, and none forbids a built-in agent, skill
 - No `defaultMode`, so sessions start in the built-in auto mode. This repo registers no guard hooks, so do not pair it with bypass mode unless you accept that nothing stands between a mistaken command and the disk.
 - `"skipDangerousModePermissionPrompt": true`, so switching a session into bypass mode does not ask for confirmation first.
 - `"attribution": false`, so commits and PRs carry no co-author trailer.
-- The model aliases are pinned: Fable to 5.2, and Opus, Sonnet and Haiku to 5.5.
-- `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is `30`, so a conversation is compacted once it fills 30% of the auto-compact window.
 - `"advisorModel": "fable"`, so a session on Opus or Sonnet can consult Fable mid-task. The advisor is experimental and each call is billed at Fable's rate.
-- Agent teams enabled, worktrees based on the current `HEAD`, and an allow list for common build and git commands.
-- The owner's taste: the `opus` model, the `latest` update channel, the fullscreen TUI, the dark theme and notifications.
+- Agent teams enabled, worktrees based on the current `HEAD`, and an allow list for build and git commands that are not already read-only.
+- The owner's taste: the fullscreen TUI and notifications.
+- Nothing that matches a built-in default: the model, its aliases, effort, auto-compaction, theme, update channel and read-only commands are left to Claude Code.
 
 Check what a session costs with the built-in commands: `/context` for what is loaded at start, `/usage` for spend, `/skill-doctor` for skills that never fire or load too much, and `/doctor prompt-audit` for the rules file.
 
