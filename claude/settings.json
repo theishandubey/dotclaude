@@ -1,16 +1,11 @@
 {
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "ANTHROPIC_DEFAULT_FABLE_MODEL": "claude-fable-5-2",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "30"
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
   "attribution": false,
   "permissions": {
     "allow": [
-      "Read(*)",
       "Bash(mkdir:*)",
       "Bash(node:*)",
       "Bash(npm run:*)",
@@ -25,18 +20,10 @@
       "Bash(cargo:*)",
       "Bash(go:*)",
       "Bash(make:*)",
-      "Bash(git branch:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git checkout:*)",
-      "Bash(git worktree:*)",
-      "Bash(ls:*)",
-      "Bash(cat:*)",
-      "Bash(grep:*)",
-      "Bash(find:*)",
-      "Bash(git status:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git worktree:*)"
     ],
     "deny": [
       "Bash(git push --force:*)",
@@ -48,19 +35,11 @@
   "worktree": {
     "baseRef": "head"
   },
-  "model": "opus",
   "advisorModel": "fable",
   "switchModelsOnFlag": false,
   "teammateMode": "auto",
-  "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  }
+  "agentPushNotifEnabled": true
 }
