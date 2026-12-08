@@ -63,6 +63,35 @@ The installer links everything from this checkout into place:
 </details>
 
 <details>
+<summary>Cloud sessions</summary>
+
+<br>
+
+To get the same setup in Claude Code on the web, paste this into the cloud environment's setup script (environment menu in the session's title bar, then Edit):
+
+```bash
+dest="$HOME/.dotclaude"
+url="${DOTCLAUDE_URL:-https://github.com/theishandubey/dotclaude.git}"
+if [ -d "$dest/.git" ]; then
+  git -C "$dest" pull --ff-only --quiet || echo "dotclaude: update failed, using the existing copy"
+else
+  git clone --quiet --depth 1 "$url" "$dest" || echo "dotclaude: clone failed, skipping install"
+fi
+if [ -f "$dest/install.sh" ]; then
+  bash "$dest/install.sh" || echo "dotclaude: install failed"
+fi
+exit 0
+```
+
+- The script runs each time a fresh container starts, clones `main` into `~/.dotclaude` and runs the installer from there.
+- It always exits 0, so a failed clone starts the session without this setup instead of blocking it.
+- The setup script cannot use your GitHub login, so the repo must stay public. To use a fork, change the URL on the `url=` line.
+- Each environment has its own setup script; add it to every environment that should have this setup.
+- Code Mode does not run in cloud sessions; everything else in the settings applies.
+
+</details>
+
+<details>
 <summary>Third-party skills</summary>
 
 <br>
