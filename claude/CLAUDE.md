@@ -37,6 +37,9 @@ Defaults for where work runs:
 - A self-contained slice with known files and a proving command goes to `worker` (Sonnet, high effort).
   Pass `model: opus` on the dispatch when a slice has failed its proving command twice or turns out to need a design decision.
   A running worker can ask you questions mid-task; answer them so it does not guess.
+- Give each slice a fresh worker and let it finish; do not hand a finished worker or teammate its next slice.
+  A reused agent re-reads every earlier task on each turn, and its cache goes cold while it waits, so later slices cost two to three times a fresh one.
+  Send a follow-up to the same agent only for a quick fix to the slice it just finished, while its cache is warm.
 - A side task that needs your context is a fork.
   A fork runs on your model, so on Fable prefer a `worker` with a complete brief.
 - Codebase search goes to the built-in Explore agent with `model: sonnet` and `effort: medium`; left alone it runs on Opus.
