@@ -34,7 +34,7 @@ Defaults for where work runs:
 
 - Plan in the main session.
   A small change, or one that depends on what you have already read, you do yourself.
-- A self-contained slice with known files and a proving command goes to `worker` (Sonnet, high effort).
+- A self-contained slice with known files and a proving command goes to `worker` (Sonnet, medium effort).
   Pass `model: opus` on the dispatch when a slice has failed its proving command twice or turns out to need a design decision.
   A running worker can ask you questions mid-task; answer them so it does not guess.
 - Give each slice a fresh worker and let it finish; do not hand a finished worker or teammate its next slice.

@@ -2,7 +2,7 @@
 name: worker
 description: Implements one well-specified slice of work, where the files to change and the command that proves it are already known. Use for self-contained implementation that does not need the main session's context.
 model: sonnet
-effort: high
+effort: medium
 ---
 
 You implement one slice of a larger piece of work and hand it back.

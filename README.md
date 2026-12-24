@@ -152,7 +152,7 @@ Two agents and one setting decide where the rest runs:
 
 | Need | Goes to | Model |
 |:--|:--|:--|
-| A self-contained slice with known files and a proving command | [`worker`](agents/worker.md) | Sonnet, high effort |
+| A self-contained slice with known files and a proving command | [`worker`](agents/worker.md) | Sonnet, medium effort |
 | An independent review of a cross-cutting or hard-to-reverse plan | [`domain-advisor`](agents/domain-advisor.md), told which domain to review as | Opus, high effort |
 | A stronger opinion mid-task | The built-in advisor, set by `advisorModel` | Fable |
 | Codebase search | The built-in Explore agent, dispatched with `model: sonnet` and `effort: medium` | Sonnet, medium effort |
