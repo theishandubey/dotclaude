@@ -148,13 +148,13 @@ Recorded third-party skills, installed globally by the installer: [`agent-browse
 ## Agents and models
 
 The main session plans, on Opus unless you start it with another model.
-Two agents and one setting decide where the rest runs:
+Two agents and the rules file decide where the rest runs:
 
 | Need | Goes to | Model |
 |:--|:--|:--|
 | A self-contained slice with known files and a proving command | [`worker`](agents/worker.md) | Sonnet, medium effort |
 | An independent review of a cross-cutting or hard-to-reverse plan | [`domain-advisor`](agents/domain-advisor.md), told which domain to review as | Opus, high effort |
-| A stronger opinion mid-task | The built-in advisor, set by `advisorModel` | Fable |
+| A second opinion when the session is stuck | A fresh `general-purpose` agent, dispatched with `model: fable` | Fable |
 | Codebase search | The built-in Explore agent, dispatched with `model: sonnet` and `effort: medium` | Sonnet, medium effort |
 | A side task that needs the session's context | A fork | The session's model |
 
@@ -224,7 +224,6 @@ Each rule is a default with its reason, and none forbids a built-in agent, skill
 - `"skipDangerousModePermissionPrompt": true`, so switching a session into bypass mode does not ask for confirmation first.
 - `"attribution": false`, so commits and PRs carry no co-author trailer.
 - `"model": "opus"`, so new sessions start on Opus 5.6. Enterprise organizations have to allow that model first. `/model` saves its choice over this line.
-- `"advisorModel": "fable"`, so a session on Opus or Sonnet can consult Fable mid-task. The advisor is experimental and each call is billed at Fable's rate.
 - Code Mode on (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), so Claude can batch tool calls in one JavaScript step. It is experimental, works only in a terminal `claude` session, and turns off Remote Control, Claude in Chrome and computer use; a Code Mode session resumes only while the variable stays `1`.
 - Agent teams enabled, worktrees based on the current `HEAD`, and an allow list for build and git commands that are not already read-only.
 - The owner's taste: the fullscreen TUI and notifications.
