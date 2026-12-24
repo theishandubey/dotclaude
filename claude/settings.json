@@ -35,6 +35,7 @@
   "worktree": {
     "baseRef": "head"
   },
+  "model": "opus",
   "advisorModel": "fable",
   "switchModelsOnFlag": false,
   "teammateMode": "auto",
