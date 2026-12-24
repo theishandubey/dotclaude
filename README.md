@@ -16,8 +16,8 @@ The main session plans and builds. Nothing here replaces or restricts what Claud
 
 <br>
 
-This is my personal Claude Code configuration, symlinked into `~/.claude` by an installer that asks before each step.
-It is three things:
+This is my personal Claude Code configuration, symlinked into `~/.claude` by an installer that replaces what is already there without asking, so run `--dry-run` first.
+It is four things:
 
 - **Rules** in [`claude/CLAUDE.md`](claude/CLAUDE.md): how to write, what a finished change must have, and what to weigh when choosing how to execute a plan.
 - **Settings** in [`claude/settings.json`](claude/settings.json), linked as `~/.claude/settings.json`.
@@ -141,7 +141,7 @@ You do not call them by name, except `setup-home-repo`, which runs only when typ
 |:--|:--|
 | [**apple-container**](skills/apple-container/SKILL.md) | Apple's `container` CLI on a Mac: where it differs from Docker, when to use a container, a machine or a cluster, and safe defaults for what an agent creates. Flags come from `--help`, and the details are in references loaded on demand. Its evals are in [`evals/`](skills/apple-container/evals). |
 
-Recorded third-party skills, installed globally by the installer: [`agent-browser`](https://github.com/vercel-labs/agent-browser) for driving a browser, [`shadcn`](https://github.com/shadcn/ui) and [`improve`](https://github.com/shadcn/improve), [`portless`](https://github.com/vercel-labs/portless) for named local dev URLs, and the seven animation and interface design skills from [emilkowalski/skill](https://github.com/emilkowalski/skill).
+Recorded third-party skills, which you [install yourself](#install): [`agent-browser`](https://github.com/vercel-labs/agent-browser) for driving a browser, [`shadcn`](https://github.com/shadcn/ui) and [`improve`](https://github.com/shadcn/improve), [`portless`](https://github.com/vercel-labs/portless) for named local dev URLs, and the seven animation and interface design skills from [emilkowalski/skill](https://github.com/emilkowalski/skill).
 
 <br>
 
@@ -185,7 +185,7 @@ flowchart TD
   review -.-> plan
   approve --> shape["Session states how it will execute<br>and names a workflow if one fits"]
   shape --> build["Build<br>main session, forks, worker"]
-  aids["design, prototype, benchmark<br>loaded when the work calls for them"] -.-> plan
+  aids["codebase-design, prototype, benchmark<br>loaded when the work calls for them"] -.-> plan
   aids -.-> build
   build --> done["Done means<br>outcomes reached"]
   done --> ship([Ship when asked])
