@@ -212,7 +212,7 @@ Each rule is a default with its reason, and none forbids a built-in agent, skill
 | Working in a repo | Notes go in the repo's `.claude/`, kept out of git through `.git/info/exclude`. |
 | Done means | Seven outcomes a finished change must have: a reproduced bug, unit tests, a green final run, one real run, an independent review, measured speed claims, no ignored failures. |
 | Shipping, Learning, Safety, Environment | Atomic commits staged by name, corrections saved to memory, a confirmation before destructive commands, scratch files outside the repo. |
-| Principles, Commits and branches | Subtraction first, one place per decision, commit messages that describe the change. |
+| Principles, Commits and branches | Subtraction first, one place per decision, commit messages that describe the change, branches named for the change in cloud sessions too, no generated-by footers or session links. |
 
 <br>
 
