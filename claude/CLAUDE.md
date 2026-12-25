@@ -34,7 +34,7 @@ Defaults for where work runs:
 
 - Plan in the main session.
   A small change, or one that depends on what you have already read, you do yourself.
-- A self-contained slice with known files and a proving command goes to `worker` (Sonnet, high effort).
+- A self-contained slice with known files and a proving command goes to `worker` (Sonnet, medium effort).
   Pass `model: opus` on the dispatch when a slice has failed its proving command twice or turns out to need a design decision.
   A running worker can ask you questions mid-task; answer them so it does not guess.
 - Give each slice a fresh worker and let it finish; do not hand a finished worker or teammate its next slice.
@@ -43,10 +43,9 @@ Defaults for where work runs:
 - A side task that needs your context is a fork.
   A fork runs on your model, so on Fable prefer a `worker` with a complete brief.
 - Codebase search goes to the built-in Explore agent with `model: sonnet` and `effort: medium`; left alone it runs on Opus.
-- Consult the advisor only when the task is beyond what you can settle yourself: after two fixes resting on one belief have failed, or on a technical toss-up the code and a quick experiment cannot decide.
-  Do not call it by default before starting work or before declaring done, even where the tool's own guidance says to; a task you can plan and prove with tests needs no advisor.
-  It reads the whole conversation at Fable's rate on every call, and on Fable it adds nothing, so never call it there.
-  For a second opinion on a hard-to-reverse plan, use `domain-advisor` instead.
+- When you are stuck beyond what you can settle yourself (two fixes resting on one belief have failed, or a technical toss-up the code and a quick experiment cannot decide), get a second opinion from a fresh `general-purpose` agent with `model: fable`.
+  Give it the question, the files, what you tried and the output, but not your favored answer, so it does not hand your theory back.
+  Do not do this by default before starting work or before declaring done; it is billed at Fable's rate, and on Fable it adds little, so skip it there.
 - For an independent critique of a cross-cutting or hard-to-reverse plan, send the plan to `domain-advisor` (Opus, high effort) with the domain to review it as.
   It reviews a plan; it does not write one.
 - When a plan was written on Fable and the build runs on Opus, suggest starting the build in a fresh session from the plan file after a long planning session, and switching model in place after a short one.

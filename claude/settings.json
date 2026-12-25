@@ -35,7 +35,7 @@
   "worktree": {
     "baseRef": "head"
   },
-  "advisorModel": "fable",
+  "model": "opus",
   "switchModelsOnFlag": false,
   "teammateMode": "auto",
   "tui": "fullscreen",

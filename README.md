@@ -16,8 +16,8 @@ The main session plans and builds. Nothing here replaces or restricts what Claud
 
 <br>
 
-This is my personal Claude Code configuration, symlinked into `~/.claude` by an installer that asks before each step.
-It is three things:
+This is my personal Claude Code configuration, symlinked into `~/.claude` by an installer that replaces what is already there without asking, so run `--dry-run` first.
+It is four things:
 
 - **Rules** in [`claude/CLAUDE.md`](claude/CLAUDE.md): how to write, what a finished change must have, and what to weigh when choosing how to execute a plan.
 - **Settings** in [`claude/settings.json`](claude/settings.json), linked as `~/.claude/settings.json`.
@@ -141,25 +141,28 @@ You do not call them by name, except `setup-home-repo`, which runs only when typ
 |:--|:--|
 | [**apple-container**](skills/apple-container/SKILL.md) | Apple's `container` CLI on a Mac: where it differs from Docker, when to use a container, a machine or a cluster, and safe defaults for what an agent creates. Flags come from `--help`, and the details are in references loaded on demand. Its evals are in [`evals/`](skills/apple-container/evals). |
 
-Recorded third-party skills, installed globally by the installer: [`agent-browser`](https://github.com/vercel-labs/agent-browser) for driving a browser, [`shadcn`](https://github.com/shadcn/ui) and [`improve`](https://github.com/shadcn/improve), [`portless`](https://github.com/vercel-labs/portless) for named local dev URLs, and the seven animation and interface design skills from [emilkowalski/skill](https://github.com/emilkowalski/skill).
+Recorded third-party skills, which you [install yourself](#install): [`agent-browser`](https://github.com/vercel-labs/agent-browser) for driving a browser, [`shadcn`](https://github.com/shadcn/ui) and [`improve`](https://github.com/shadcn/improve), [`portless`](https://github.com/vercel-labs/portless) for named local dev URLs, and the seven animation and interface design skills from [emilkowalski/skill](https://github.com/emilkowalski/skill).
 
 <br>
 
 ## Agents and models
 
-The main session plans, on whichever model you start it with.
-Two agents and one setting decide where the rest runs:
+The main session plans, on Opus unless you start it with another model.
+Two agents and the rules file decide where the rest runs:
 
 | Need | Goes to | Model |
 |:--|:--|:--|
-| A self-contained slice with known files and a proving command | [`worker`](agents/worker.md) | Sonnet, high effort |
+| A self-contained slice with known files and a proving command | [`worker`](agents/worker.md) | Sonnet, medium effort |
 | An independent review of a cross-cutting or hard-to-reverse plan | [`domain-advisor`](agents/domain-advisor.md), told which domain to review as | Opus, high effort |
-| A stronger opinion mid-task | The built-in advisor, set by `advisorModel` | Fable |
+| A second opinion when the session is stuck | A fresh `general-purpose` agent, dispatched with `model: fable` | Fable |
 | Codebase search | The built-in Explore agent, dispatched with `model: sonnet` and `effort: medium` | Sonnet, medium effort |
 | A side task that needs the session's context | A fork | The session's model |
 
 The session can pass a stronger model on a single dispatch, for a slice that failed twice.
 Neither agent restricts tools.
+
+`opus` and `sonnet` are aliases, which mean Opus 5.6 and Sonnet 5.6 on the Anthropic API and need Claude Code 2.1.354 or later.
+They move to newer versions when Claude Code does.
 
 <br>
 
@@ -182,7 +185,7 @@ flowchart TD
   review -.-> plan
   approve --> shape["Session states how it will execute<br>and names a workflow if one fits"]
   shape --> build["Build<br>main session, forks, worker"]
-  aids["design, prototype, benchmark<br>loaded when the work calls for them"] -.-> plan
+  aids["codebase-design, prototype, benchmark<br>loaded when the work calls for them"] -.-> plan
   aids -.-> build
   build --> done["Done means<br>outcomes reached"]
   done --> ship([Ship when asked])
@@ -220,11 +223,11 @@ Each rule is a default with its reason, and none forbids a built-in agent, skill
 - No `defaultMode`, so sessions start in the built-in auto mode. This repo registers no guard hooks, so do not pair it with bypass mode unless you accept that nothing stands between a mistaken command and the disk.
 - `"skipDangerousModePermissionPrompt": true`, so switching a session into bypass mode does not ask for confirmation first.
 - `"attribution": false`, so commits and PRs carry no co-author trailer.
-- `"advisorModel": "fable"`, so a session on Opus or Sonnet can consult Fable mid-task. The advisor is experimental and each call is billed at Fable's rate.
+- `"model": "opus"`, so new sessions start on Opus 5.6. Enterprise organizations have to allow that model first. `/model` saves its choice over this line.
 - Code Mode on (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), so Claude can batch tool calls in one JavaScript step. It is experimental, works only in a terminal `claude` session, and turns off Remote Control, Claude in Chrome and computer use; a Code Mode session resumes only while the variable stays `1`.
 - Agent teams enabled, worktrees based on the current `HEAD`, and an allow list for build and git commands that are not already read-only.
 - The owner's taste: the fullscreen TUI and notifications.
-- Nothing that matches a built-in default: the model, its aliases, effort, auto-compaction, theme, update channel and read-only commands are left to Claude Code.
+- Nothing that matches a built-in default: the model aliases, session effort, auto-compaction, theme, update channel and read-only commands are left to Claude Code.
 
 Check what a session costs with the built-in commands: `/context` for what is loaded at start, `/usage` for spend, `/skill-doctor` for skills that never fire or load too much, and `/doctor prompt-audit` for the rules file.
 

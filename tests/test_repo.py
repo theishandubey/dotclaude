@@ -96,7 +96,7 @@ class FilesTest(unittest.TestCase):
         self.assertNotIn("defaultMode", settings["permissions"])
         self.assertNotIn(os.path.expanduser("~"), json.dumps(settings))
         self.assertIs(settings["attribution"], False)
-        self.assertEqual(settings["advisorModel"], "fable")
+        self.assertEqual(settings["model"], "opus")
 
 
 if __name__ == "__main__":
